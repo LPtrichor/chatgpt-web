@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>企鹅舞蹈动画</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #87CEEB 0%, #E0F6FF 50%, #B0E0E6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .stage {
+            position: relative;
+            width: 800px;
+            height: 600px;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.3) 0%, transparent 70%);
+            border-radius: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .penguin {
+            position: relative;
+            animation: dance 2s ease-in-out infinite;
+        }
+
+        .penguin-body {
+            width: 120px;
+            height: 160px;
+            background: linear-gradient(to bottom, #2c3e50 0%, #34495e 100%);
+            border-radius: 60px 60px 40px 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .penguin-belly {
+            width: 80px;
+            height: 120px;
+            background: linear-gradient(to bottom, #ecf0f1 0%, #bdc3c7 100%);
+            border-radius: 40px 40px 30px 30px;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 3;
+        }
+
+        .penguin-head {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(to bottom, #2c3e50 0%, #34495e 100%);
+            border-radius: 50px;
+            position: absolute;
+            top: -40px;
+            left: 10px;
+            z-index: 4;
+        }
+
+        .penguin-beak {
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 15px solid #f39c12;
+            position: absolute;
+            top: 45px;
+            left: 42px;
+            z-index: 5;
+        }
+
+        .penguin-eye {
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 30px;
+            z-index: 5;
+        }
+
+        .penguin-eye.left {
+            left: 25px;
+        }
+
+        .penguin-eye.right {
+            right: 25px;
+        }
+
+        .penguin-pupil {
+            width: 8px;
+            height: 8px;
+            background: #2c3e50;
+            border-radius: 50%;
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            animation: blink 3s ease-in-out infinite;
+        }
+
+        .penguin-wing {
+            width: 40px;
+            height: 80px;
+            background: linear-gradient(to bottom, #2c3e50 0%, #34495e 100%);
+            border-radius: 20px 5px 5px 20px;
+            position: absolute;
+            top: 40px;
+            z-index: 1;
+            animation: flap 1s ease-in-out infinite alternate;
+        }
+
+        .penguin-wing.left {
+            left: -25px;
+            transform-origin: right center;
+        }
+
+        .penguin-wing.right {
+            right: -25px;
+            transform: scaleX(-1);
+            transform-origin: left center;
+        }
+
+        .penguin-foot {
+            width: 30px;
+            height: 15px;
+            background: #f39c12;
+            border-radius: 15px 15px 0 0;
+            position: absolute;
+            bottom: -10px;
+            z-index: 1;
+        }
+
+        .penguin-foot.left {
+            left: 20px;
+            animation: step-left 2s ease-in-out infinite;
+        }
+
+        .penguin-foot.right {
+            right: 20px;
+            animation: step-right 2s ease-in-out infinite;
+        }
+
+        .music-notes {
+            position: absolute;
+            font-size: 24px;
+            color: #e74c3c;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .note1 {
+            top: 100px;
+            left: 200px;
+            animation-delay: 0s;
+        }
+
+        .note2 {
+            top: 80px;
+            right: 200px;
+            animation-delay: 1s;
+        }
+
+        .note3 {
+            top: 120px;
+            left: 150px;
+            animation-delay: 2s;
+        }
+
+        .title {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 36px;
+            font-weight: bold;
+            color: #2c3e50;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes dance {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-20px) rotate(-5deg);
+            }
+            50% {
+                transform: translateY(0) rotate(0deg);
+            }
+            75% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        @keyframes flap {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(-20deg);
+            }
+        }
+
+        @keyframes step-left {
+            0%, 50%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-5px) rotate(-10deg);
+            }
+        }
+
+        @keyframes step-right {
+            0%, 50%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            75% {
+                transform: translateY(-5px) rotate(10deg);
+            }
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% {
+                transform: scaleY(1);
+            }
+            95% {
+                transform: scaleY(0.1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes glow {
+            0% {
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 10px rgba(52, 152, 219, 0.5);
+            }
+            100% {
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px rgba(52, 152, 219, 0.8), 0 0 30px rgba(52, 152, 219, 0.6);
+            }
+        }
+
+        .snowflake {
+            position: absolute;
+            color: white;
+            font-size: 20px;
+            animation: fall 5s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+            }
+            100% {
+                transform: translateY(700px) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stage">
+        <div class="title">🐧 企鹅舞蹈 🐧</div>
+        
+        <div class="penguin">
+            <div class="penguin-head">
+                <div class="penguin-eye left">
+                    <div class="penguin-pupil"></div>
+                </div>
+                <div class="penguin-eye right">
+                    <div class="penguin-pupil"></div>
+                </div>
+                <div class="penguin-beak"></div>
+            </div>
+            
+            <div class="penguin-body">
+                <div class="penguin-belly"></div>
+            </div>
+            
+            <div class="penguin-wing left"></div>
+            <div class="penguin-wing right"></div>
+            
+            <div class="penguin-foot left"></div>
+            <div class="penguin-foot right"></div>
+        </div>
+        
+        <div class="music-notes note1">♪</div>
+        <div class="music-notes note2">♫</div>
+        <div class="music-notes note3">♪</div>
+    </div>
+
+    <script>
+        // 添加雪花效果
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.innerHTML = '❄';
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            snowflake.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(snowflake);
+            
+            setTimeout(() => {
+                snowflake.remove();
+            }, 7000);
+        }
+
+        // 每隔一段时间创建雪花
+        setInterval(createSnowflake, 800);
+        
+        // 初始创建一些雪花
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createSnowflake, i * 200);
+        }
+
+        // 添加点击交互
+        document.querySelector('.penguin').addEventListener('click', function() {
+            this.style.animation = 'dance 0.5s ease-in-out';
+            setTimeout(() => {
+                this.style.animation = 'dance 2s ease-in-out infinite';
+            }, 500);
+        });
+    </script>
+</body>
+</html>
